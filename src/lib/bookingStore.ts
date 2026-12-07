@@ -6,6 +6,10 @@ import type {
 import { STADIUM_SEATS } from "@/lib/stadiumLayout";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { UPCOMING_MATCHES } from "@/data/matches";
+import {
+  getEffectiveSeatPrice,
+  getTierPrices,
+} from "@/lib/adminConfigStore";
 
 const BOOKINGS_KEY = "stadium360_bookings_v1";
 const DRAFT_SELECTION_KEY = "stadium360_draft_selection_v1";
@@ -169,6 +173,7 @@ export function createDemoBooking(
     };
   }
 
+  const tierPrices = getTierPrices(store);
   const seatMap = new Map(STADIUM_SEATS.map((s) => [s.id, s]));
   const selectedSeats: Seat[] = [];
   for (const id of uniqueSeatIds) {
@@ -176,7 +181,10 @@ export function createDemoBooking(
     if (!seat) {
       return { ok: false, error: `Invalid seat identifier: ${id}` };
     }
-    selectedSeats.push(seat);
+    selectedSeats.push({
+      ...seat,
+      price: getEffectiveSeatPrice(seat, tierPrices),
+    });
   }
 
   const pricing = calculateBookingPrice(selectedSeats);

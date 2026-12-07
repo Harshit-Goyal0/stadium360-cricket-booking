@@ -22,6 +22,7 @@ import {
   saveDraftSelection,
 } from "@/lib/bookingStore";
 import { calculateBookingPrice, formatINR } from "@/lib/pricing";
+import { getEffectiveSeatPrice, getTierPrices } from "@/lib/adminConfigStore";
 import { Badge } from "@/components/ui/Badge";
 
 function BookingSummaryContent() {
@@ -35,10 +36,15 @@ function BookingSummaryContent() {
   const [bookedIds, setBookedIds] = useState<Set<string>>(() => new Set());
   const [loaded, setLoaded] = useState(false);
 
-  const seatMap = useMemo(
-    () => new Map(STADIUM_SEATS.map((s) => [s.id, s])),
-    []
-  );
+  const seatMap = useMemo(() => {
+    const prices = loaded ? getTierPrices() : undefined;
+    return new Map(
+      STADIUM_SEATS.map((s) => [
+        s.id,
+        { ...s, price: getEffectiveSeatPrice(s, prices) },
+      ])
+    );
+  }, [loaded]);
 
   useEffect(() => {
     const draft = getDraftSelection();

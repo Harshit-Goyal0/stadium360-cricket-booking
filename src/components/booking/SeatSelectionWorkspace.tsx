@@ -21,6 +21,11 @@ import {
 } from "@/lib/bookingStore";
 import { MAX_SEATS_PER_BOOKING, formatINR } from "@/lib/pricing";
 import {
+  getEffectiveSeatPrice,
+  getTierPrices,
+  type TierPriceMap,
+} from "@/lib/adminConfigStore";
+import {
   AERIAL_OVERVIEW_POSE,
   getSeatSpectatorCamera,
   getStandCameraPose,
@@ -79,10 +84,26 @@ export function SeatSelectionWorkspace({
   );
   const [transitionKey, setTransitionKey] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
+  const [tierPrices, setTierPrices] = useState<TierPriceMap | undefined>(
+    undefined
+  );
+
+  useEffect(() => {
+    setTierPrices(getTierPrices());
+  }, []);
+
+  const pricedSeats = useMemo(
+    () =>
+      STADIUM_SEATS.map((s) => ({
+        ...s,
+        price: getEffectiveSeatPrice(s, tierPrices),
+      })),
+    [tierPrices]
+  );
 
   const seatMap = useMemo(
-    () => new Map(STADIUM_SEATS.map((s) => [s.id, s])),
-    []
+    () => new Map(pricedSeats.map((s) => [s.id, s])),
+    [pricedSeats]
   );
 
   // Load booked seats + persisted draft seat selection for this match
@@ -128,13 +149,13 @@ export function SeatSelectionWorkspace({
   );
 
   const filteredSeats = useMemo(() => {
-    return STADIUM_SEATS.filter((seat) => {
+    return pricedSeats.filter((seat) => {
       if (standFilter && seat.standId !== standFilter) return false;
       if (blockFilter && seat.blockId !== blockFilter) return false;
       if (tierFilter && seat.tier !== tierFilter) return false;
       return true;
     });
-  }, [standFilter, blockFilter, tierFilter]);
+  }, [pricedSeats, standFilter, blockFilter, tierFilter]);
 
   const showNotice = (msg: string) => {
     setNotice(msg);

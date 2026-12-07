@@ -20,6 +20,7 @@ import {
   getDraftSelection,
 } from "@/lib/bookingStore";
 import { calculateBookingPrice, formatINR } from "@/lib/pricing";
+import { getEffectiveSeatPrice, getTierPrices } from "@/lib/adminConfigStore";
 import { Badge } from "@/components/ui/Badge";
 
 const DEMO_PAYMENT_METHODS = [
@@ -60,10 +61,15 @@ function CheckoutContent() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const seatMap = useMemo(
-    () => new Map(STADIUM_SEATS.map((s) => [s.id, s])),
-    []
-  );
+  const seatMap = useMemo(() => {
+    const prices = loaded ? getTierPrices() : undefined;
+    return new Map(
+      STADIUM_SEATS.map((s) => [
+        s.id,
+        { ...s, price: getEffectiveSeatPrice(s, prices) },
+      ])
+    );
+  }, [loaded]);
 
   useEffect(() => {
     const draft = getDraftSelection();
