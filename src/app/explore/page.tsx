@@ -134,8 +134,8 @@ export default function ExplorePage() {
           <p className="text-xs text-slate-300">{activePreset.description}</p>
         </div>
 
-        {/* Top-Right Hover Seat Inspector HUD */}
-        <div className="pointer-events-none absolute top-4 right-4 w-64 rounded-2xl border border-white/10 bg-[#090c14]/90 p-3.5 backdrop-blur-md">
+        {/* Top-Right Hover Seat Inspector HUD (hidden on narrow mobile screens to avoid overlapping camera badge) */}
+        <div className="pointer-events-none absolute top-4 right-4 hidden w-64 rounded-2xl border border-white/10 bg-[#090c14]/90 p-3.5 backdrop-blur-md sm:block">
           {hoveredSeat ? (
             <div>
               <div className="flex items-center justify-between">

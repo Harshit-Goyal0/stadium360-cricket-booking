@@ -365,8 +365,8 @@ export function SeatSelectionWorkspace({
               )}
             </div>
 
-            {/* Top-Right Raycasted Seat Metadata Card */}
-            <div className="pointer-events-none absolute top-4 right-4 w-60 rounded-2xl border border-white/10 bg-[#090c14]/90 p-3 backdrop-blur-md">
+            {/* Top-Right Raycasted Seat Metadata Card (hidden on narrow mobile screens to prevent overlap) */}
+            <div className="pointer-events-none absolute top-4 right-4 hidden w-60 rounded-2xl border border-white/10 bg-[#090c14]/90 p-3 backdrop-blur-md sm:block">
               {hoveredSeat ? (
                 <div>
                   <div className="flex items-center justify-between">

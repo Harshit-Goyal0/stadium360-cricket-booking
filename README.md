@@ -1,74 +1,116 @@
 # STADIUM360 — Interactive 3D Cricket Stadium & Smart Seat Booking Platform
 
-> **Interactive 3D sports venue exploration, raycasted seat picking, true spectator sightline preview, and QR digital ticketing — built with Next.js App Router, React Three Fiber, Three.js, and Tailwind CSS.**
+> **Interactive 3D sports venue exploration, raycasted seat picking across 822 InstancedMesh seats, true spectator pitch sightline preview, QR digital ticketing, and demonstration analytics — built with Next.js App Router, React Three Fiber, Three.js, and Tailwind CSS.**
 
 ---
 
-## Overview
+## Quick Start & Installation
 
-**STADIUM360** is a fictional T20 cricket tournament ticketing platform (*Crescent Premier Cup 2026*) featuring a real-time, interactive 3D cricket stadium built entirely from procedural 3D geometry. Users can orbit the stadium, inspect stands and tiers, click individual seats in 3D space, move the camera directly into their chosen seat to preview the sightline toward the pitch, complete a **demo checkout**, and receive a scannable QR digital ticket stored in `localStorage`.
+### Prerequisites
+- **Node.js** `>= 20` (tested on `v26.14.0`)
+- **npm** `>= 10` (tested on `11.21.3`)
+- A modern WebGL-capable browser (Chrome, Edge, Safari, or Firefox)
 
-> **Demo Notice:** All teams, matches, pricing, and checkout flows are fictional and for academic demonstration only. No real payments or external booking APIs are used.
-
----
-
-## Key Features
-
-- **Interactive 3D Cricket Stadium (Three.js + React Three Fiber)**
-  - Oval cricket ground with mowed turf visual contrast, 22-yard central pitch, crease lines, wooden wickets & bails, and boundary rope.
-  - 3 tiered seating bowls across 8 named stands & 24 blocks, separated by radial staircases/aisles.
-  - ~768–840 individual selectable red & blue seats rendered efficiently in a single `InstancedMesh`.
-  - Elevated VIP Pavilion, cantilevered roof ring, and floodlight towers with realistic lighting.
-- **Raycasted Seat Selection & Sightline Preview**
-  - Hover and click individual seats directly in 3D space (`instanceId` mapping).
-  - Filter by Stand, Block, and Tier with smooth camera fly-to animations.
-  - **Spectator Seat-View Mode:** Moves the 3D camera to the exact eye-level coordinates of the selected seat looking toward the pitch and wickets.
-- **Full 10-Page Ticketing Experience**
-  - Homepage, Cricket Matches, Stadium Exploration, 3D Seat Selection, Seat Viewing Experience, Booking Summary, Demo Checkout, Digital Ticket (with QR code), My Tickets, and Admin Dashboard.
-- **Smart Persistence & Admin Analytics**
-  - Bookings saved in `localStorage` with duplicate-seat booking prevention.
-  - Real-time occupancy, stand/tier revenue breakdowns, and booking ledger in `/admin`.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| Framework | Next.js (`16.x`, App Router) + React (`19.x`) |
-| Language | TypeScript (`5.x`) |
-| Styling | Tailwind CSS (`4.x`) + Lucide React (`1.x`) |
-| 3D Engine | Three.js (`0.187.x`), `@react-three/fiber` (`9.x`), `@react-three/drei` (`10.x`) |
-| Persistence | Browser `localStorage` (structured booking store) |
-| QR Codes | `qrcode` (`1.5.x`) |
-| Testing | Vitest (`5.x`) + TypeScript `tsc --noEmit` |
-
----
-
-## Project Documentation
-
-- [`PROJECT_PLAN.md`](./PROJECT_PLAN.md) — Architecture, folder structure, dependency plan, 3D geometry math, and staged implementation roadmap.
-- [`PROGRESS.md`](./PROGRESS.md) — Stage-by-stage build log, verification checks, and current status.
-
----
-
-## Getting Started (Once Scaffolded)
+### Local Setup
 
 ```bash
-# Install dependencies
+# 1. Clone the repository
+git clone https://github.com/Harshit-Goyal0/stadium360-cricket-booking.git
+cd stadium360-cricket-booking
+
+# 2. Checkout the active development branch
+git checkout feature/stadium360
+
+# 3. Install dependencies
 npm install
 
-# Run development server
+# 4. Run the development server
 npm run dev
-
-# Run TypeScript check
-npx tsc --noEmit
-
-# Run unit tests
-npm test
-
-# Build for production
-npm run build
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Verification Commands
+
+```bash
+# TypeScript static typecheck
+npx tsc --noEmit
+
+# Automated unit & workflow test suite (Vitest)
+npm test
+
+# Production build
+npm run build
+
+# Start production server locally
+npm run start
+```
+
+---
+
+## System Architecture
+
+```text
++----------------------------------------------------------------------+
+|                      Next.js 16 App Router (SSR + Client)            |
+|  Routes: /  /matches  /explore  /seats  /matches/[matchId]/seats     |
+|          /seat-view  /booking-summary  /checkout  /ticket/[id]       |
+|          /my-tickets  /admin                                         |
++----------------------------------+-----------------------------------+
+                                   |
+         +-------------------------+-------------------------+
+         v                                                   v
++----------------------------------+   +-------------------------------+
+|   3D Stadium Engine (R3F + 3js)  |   |   Domain, Pricing & Storage   |
+|                                  |   |                               |
+| - CricketField.tsx (oval turf,   |   | - stadiumLayout.ts (822 seats |
+|   boundary rope, pitch, wickets) |   |   across 8 stands, 24 blocks) |
+| - StadiumStructure.tsx (3 tiers, |   | - pricing.ts (subtotal + 6%   |
+|   radial aisles & staircases)    |   |   demo fee + total)           |
+| - VIPPavilion.tsx &              |   | - bookingStore.ts             |
+|   RoofAndFloodlights.tsx         |   |   (LocalStorage + dup guard)  |
+| - SeatInstances.tsx (1 single    |   | - qrPayload.ts (QR JSON)      |
+|   InstancedMesh + raycasting)    |   | - adminAnalytics.ts &         |
+| - CameraRig.tsx (Orbit + Seat    |   |   adminConfigStore.ts         |
+|   eye-level pitch sightline)     |   +-------------------------------+
++----------------------------------+
+```
+
+---
+
+## Completed Features & Routes
+
+| Route | Purpose | Key Capabilities |
+| :--- | :--- | :--- |
+| `/` | Homepage | Dark sports theme, tournament showcase (*Crescent Premier Cup 2026*), 3D exploration entry, upcoming match cards |
+| `/matches` | Cricket Matches | Searchable match schedule, live per-match open seat counts (out of 822), starting prices |
+| `/explore` | Stadium Exploration | Real procedural 3D oval stadium, `OrbitControls`, 5 camera presets, live seat coordinate hover HUD |
+| `/seats` & `/matches/[matchId]/seats` | 3D Seat Selection | `InstancedMesh` raycasting (`instanceId`), stand/block/tier filtering, availability states, live price tally, automatic camera flight into selected seat |
+| `/seat-view` | Seat Sightline View | Camera positioned at exact seat eye-level `(x, y + 1.08, z)` facing the central pitch `(0, 0.45, 0)` + Return to Aerial View |
+| `/booking-summary` | Booking Summary | Ticket category & seat summary, live conflict check, subtotal + 6% demo fee calculation |
+| `/checkout` | Demo Checkout | Clearly labeled **DEMO ONLY**, no real card inputs, duplicate-seat guard, `localStorage` persistence |
+| `/ticket/[bookingId]` | Digital Ticket | Scannable QR code (`qrcode`), booking ID, stand/block/row/seat details, print/PDF support |
+| `/my-tickets` | My Tickets | Saved `localStorage` passes, search, 3D seat view jump, booking cancellation (releases seats) |
+| `/admin` | Admin Dashboard | Demonstration analytics: total/available/booked seats, demo revenue, category occupancy, editable tier prices, booking ledger |
+
+---
+
+## Deployment (Vercel Ready)
+
+A [`vercel.json`](./vercel.json) configuration is included at the repository root (`framework: "nextjs"`, `npm ci`, `npm run build`, and standard security headers).
+
+1. Push `feature/stadium360` (or merge into `main`) on GitHub.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Keep the default Next.js build settings — no environment variables or paid API keys are required.
+4. Click **Deploy**.
+
+---
+
+## Known Limitations (Academic Demo Scope)
+
+1. **Client-Side Persistence Only (`localStorage`):** Bookings, draft selections, and tier price overrides are stored locally in the user's browser. Clearing browser storage or switching browsers/devices will not share bookings across users.
+2. **No Backend Database or Authentication:** The `/admin` dashboard is a demonstration analytics and sandbox pricing panel without login or server-side authorization.
+3. **Simulated Checkout Only:** Payment options are simulated (`DEMO ONLY`); no real payment gateway or card processing is integrated.
+4. **Seeded Baseline Occupancy:** Each match deterministically pre-marks ~14% of seats as booked so 3D availability looks realistic on first load.
+5. **WebGL Requirement & Manual Visual Inspection:** Requires a WebGL-enabled browser for 3D rendering. Automated headless Chrome DevTools verification could not attach in this environment (`DevToolsActivePort` unavailable), so final visual inspection of WebGL frames should be done manually in Chrome at `http://localhost:3000/explore`.
+6. **Linting:** `eslint` is not installed in `devDependencies`; code quality and static checks are enforced via `npx tsc --noEmit` and `vitest run`.
