@@ -1,0 +1,171 @@
+import type { CricketMatch, StandInfo } from "@/types/stadium";
+
+/**
+ * Fictional Crescent Premier Cup 2026 tournament matches & stadium stands.
+ * Uses completely original fictional team names and venue branding.
+ */
+export const STADIUM_NAME = "Crescent Oval Arena";
+export const TOURNAMENT_NAME = "Crescent Premier Cup 2026";
+
+export const UPCOMING_MATCHES: CricketMatch[] = [
+  {
+    id: "cpc-2026-m01",
+    matchNumber: "Match 01 • Season Opener",
+    title: "Western Mavericks vs Southern Strikers",
+    tournament: TOURNAMENT_NAME,
+    homeTeam: {
+      code: "WMV",
+      name: "Western Mavericks",
+      shortName: "Mavericks",
+      primaryColor: "#f97316",
+      accentColor: "#fb923c",
+    },
+    awayTeam: {
+      code: "SST",
+      name: "Southern Strikers",
+      shortName: "Strikers",
+      primaryColor: "#0ea5e9",
+      accentColor: "#38bdf8",
+    },
+    dateLabel: "Sat, 18 Apr 2026",
+    timeLabel: "7:30 PM IST",
+    venue: STADIUM_NAME,
+    city: "Horizon Bay",
+    startingPrice: 950,
+    baseOccupancyPercent: 68,
+    isFeatured: true,
+    tag: "Opening Night",
+  },
+  {
+    id: "cpc-2026-m02",
+    matchNumber: "Match 04 • Night Clash",
+    title: "Deccan Falcons vs Northern Titans",
+    tournament: TOURNAMENT_NAME,
+    homeTeam: {
+      code: "DCF",
+      name: "Deccan Falcons",
+      shortName: "Falcons",
+      primaryColor: "#ef4444",
+      accentColor: "#f87171",
+    },
+    awayTeam: {
+      code: "NTT",
+      name: "Northern Titans",
+      shortName: "Titans",
+      primaryColor: "#3b82f6",
+      accentColor: "#60a5fa",
+    },
+    dateLabel: "Tue, 21 Apr 2026",
+    timeLabel: "7:30 PM IST",
+    venue: STADIUM_NAME,
+    city: "Horizon Bay",
+    startingPrice: 850,
+    baseOccupancyPercent: 54,
+    isFeatured: true,
+    tag: "Rivalry Night",
+  },
+  {
+    id: "cpc-2026-m03",
+    matchNumber: "Match 09 • Double Header",
+    title: "Coastal Comets vs Eastern Thunder",
+    tournament: TOURNAMENT_NAME,
+    homeTeam: {
+      code: "CCM",
+      name: "Coastal Comets",
+      shortName: "Comets",
+      primaryColor: "#06b6d4",
+      accentColor: "#22d3ee",
+    },
+    awayTeam: {
+      code: "ETD",
+      name: "Eastern Thunder",
+      shortName: "Thunder",
+      primaryColor: "#f59e0b",
+      accentColor: "#fbbf24",
+    },
+    dateLabel: "Sat, 25 Apr 2026",
+    timeLabel: "3:30 PM IST",
+    venue: STADIUM_NAME,
+    city: "Horizon Bay",
+    startingPrice: 750,
+    baseOccupancyPercent: 42,
+    tag: "Weekend Matinee",
+  },
+  {
+    id: "cpc-2026-m04",
+    matchNumber: "Match 14 • Qualifier Preview",
+    title: "Central Vipers vs Frontier Wolves",
+    tournament: TOURNAMENT_NAME,
+    homeTeam: {
+      code: "CVP",
+      name: "Central Vipers",
+      shortName: "Vipers",
+      primaryColor: "#10b981",
+      accentColor: "#34d399",
+    },
+    awayTeam: {
+      code: "FRW",
+      name: "Frontier Wolves",
+      shortName: "Wolves",
+      primaryColor: "#f97316",
+      accentColor: "#38bdf8",
+    },
+    dateLabel: "Wed, 29 Apr 2026",
+    timeLabel: "7:30 PM IST",
+    venue: STADIUM_NAME,
+    city: "Horizon Bay",
+    startingPrice: 1100,
+    baseOccupancyPercent: 79,
+    tag: "Selling Fast",
+  },
+];
+
+export const STADIUM_STANDS_PREVIEW: StandInfo[] = [
+  {
+    id: "north-pavilion",
+    name: "North Pavilion VIP",
+    shortCode: "NP",
+    tierLabel: "VIP & Lower Bowl",
+    description: "Direct sightline down the 22-yard pitch behind the bowler's arm.",
+    basePrice: 3200,
+    accent: "orange",
+    blocks: ["N1", "N2", "N3"],
+  },
+  {
+    id: "east-strike",
+    name: "East Strike Stand",
+    shortCode: "ES",
+    tierLabel: "Tier 1 Red Bowl",
+    description: "Electric square-of-the-wicket vantage point right by the boundary rope.",
+    basePrice: 1850,
+    accent: "orange",
+    blocks: ["E1", "E2", "E3"],
+  },
+  {
+    id: "south-end",
+    name: "South End Terrace",
+    shortCode: "SE",
+    tierLabel: "Tier 2 Electric Club",
+    description: "Elevated sightlines across the entire oval under the floodlight canopy.",
+    basePrice: 1250,
+    accent: "blue",
+    blocks: ["S1", "S2", "S3"],
+  },
+  {
+    id: "west-boundary",
+    name: "West Boundary Deck",
+    shortCode: "WB",
+    tierLabel: "Tier 3 Upper Deck",
+    description: "Sweeping panoramic view of the stadium, roof ring, and deep field.",
+    basePrice: 850,
+    accent: "blue",
+    blocks: ["W1", "W2", "W3"],
+  },
+];
+
+export const STADIUM_METRICS = [
+  { label: "3D Selectable Seats", value: "768", detail: "InstancedMesh raycasted" },
+  { label: "Seating Tiers", value: "3 Tiers", detail: "8 named stands • 24 blocks" },
+  { label: "Camera Sightlines", value: "360°", detail: "True seat eye-level view" },
+  { label: "Ticket Delivery", value: "Instant QR", detail: "Demo local pass & admin" },
+];
