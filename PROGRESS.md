@@ -6,8 +6,8 @@ Tracks completed milestones, verification checks, and upcoming stages.
 
 ## Current Status
 - **Active Branch:** `feature/stadium360` (baseline `main` preserved at commit `8d32226`)
-- **Current Phase:** Stage 2 & 4 — Interactive Seat Selection, Pricing, LocalStorage Engine & Spectator Seat-View (Complete)
-- **Next Stage:** Stage 5 — Matches, Booking Summary & Demo Checkout
+- **Current Phase:** Stage 5 & 6a — Demo Booking Workflow, QR Digital Ticket & My Tickets (Complete)
+- **Next Stage:** Stage 6b & 7 — Admin Dashboard, Final Verification & Deployment Readiness
 
 ---
 
@@ -22,21 +22,22 @@ Tracks completed milestones, verification checks, and upcoming stages.
 - Configured Next.js App Router, TypeScript, Tailwind CSS v4 dark theme, reusable UI (`Navbar`, `Footer`, `Badge`, `MatchCard`), and Homepage (`/`).
 
 ### Stage 3: 3D Cricket Stadium Scene & Exploration (`/explore`) — DONE
-- Built procedural oval geometry (`src/lib/ovalGeometry.ts`), 822-seat layout (`src/lib/stadiumLayout.ts`), `CricketField`, `StadiumStructure`, `VIPPavilion`, `RoofAndFloodlights`, `SeatInstances`, `CameraRig`, `StadiumScene`, `StadiumCanvas`, and `/explore`.
+- Built procedural oval geometry, 822-seat layout, `CricketField`, `StadiumStructure`, `VIPPavilion`, `RoofAndFloodlights`, `SeatInstances` (`InstancedMesh`), `CameraRig`, `StadiumCanvas`, and `/explore`.
 
 ### Stage 2 & 4: Interactive Seat Selection, Pricing & Spectator Seat-View — DONE
-- Added `SeatAvailabilityStatus` (`available` | `selected` | `booked`) in `src/types/stadium.ts`.
-- Built `src/lib/pricing.ts` (subtotal, 6% demo booking fee, total calculator, INR formatter).
-- Built `src/lib/bookingStore.ts` (`localStorage` booking & draft seat persistence, seeded per-match booked seats, and duplicate-booking prevention).
-- Built `src/lib/seatViewCamera.ts` (`getSeatSpectatorCamera` & `getStandCameraPose`) and upgraded `CameraRig.tsx` to support smooth animated flights to any seat's eye-level `(x, y, z)` coordinates looking naturally toward the central cricket pitch, plus in-place look-around and Return to Aerial View.
-- Built `StandFilterPanel.tsx`, `SeatInspectorBar.tsx`, and `SeatSelectionWorkspace.tsx` supporting 3D `InstancedMesh` raycasting via `instanceId`, stand/block/tier filters, availability coloring, live price & booking total, and preserving selected seats when returning to aerial overview.
-- Wired `/seats`, `/matches/[matchId]/seats`, and dedicated `/seat-view` experience page.
+- Implemented `SeatAvailabilityStatus`, `pricing.ts`, `bookingStore.ts`, `seatViewCamera.ts`, `StandFilterPanel.tsx`, `SeatInspectorBar.tsx`, `SeatSelectionWorkspace.tsx`, `/seats`, `/matches/[matchId]/seats`, and `/seat-view`.
+
+### Stage 5 & 6a: Demo Booking Workflow, QR Digital Ticket & My Tickets — DONE
+- Built **Matches Selection** (`/matches`) with search filtering and live remaining 3D seat counts per match.
+- Built **Booking Summary** (`/booking-summary`) showing match details, ticket category, stand, block, row, seat, price breakdown, 3D sightline links, and live seat-conflict checks.
+- Built **Simulated Demo Checkout** (`/checkout`) clearly badged **DEMO ONLY** (no real card details requested), validating attendee info, running duplicate-seat booking prevention via `createDemoBooking`, and saving confirmed passes to `localStorage`.
+- Built **QR Payload & Digital Ticket** (`src/lib/qrPayload.ts`, `src/components/booking/QRCodeTicket.tsx`, `/ticket/[bookingId]`) using `qrcode` to render a scannable QR pass with booking ID, match, stand, block, row, seat, price, and print/PDF button.
+- Built **My Tickets** (`/my-tickets`) listing all saved `localStorage` passes with search, 3D Seat View jump, QR Ticket link, and demo booking cancellation.
 - **Verification:**
   - `npx tsc --noEmit`: Passed (0 errors).
-  - `npm test`: Passed — **13/13 tests** across 5 test files (`stadiumLayout`, `ovalGeometry`, `pricing`, `bookingStore`, `seatViewCamera`).
-  - `npm run build`: Passed cleanly (all 9 routes compiled).
-  - Live `next start` smoke check: Verified `HTTP 200` on `/seats`, `/matches/cpc-2026-m01/seats`, and `/seat-view`.
+  - `npm test`: Passed — **14/14 tests** across 6 test files (including full end-to-end `tests/qrPayload.test.ts` workflow + QR PNG generation + duplicate-booking rejection).
+  - `npm run build`: Passed cleanly (all 12 App Router routes compiled).
+  - Live `next start` smoke check: Verified `HTTP 200` on `/matches`, `/booking-summary`, `/checkout`, `/ticket/S360-DEMO`, and `/my-tickets`.
 
-### Stage 5: Matches, Booking Summary & Demo Checkout — PENDING
-### Stage 6: Digital QR Ticket, My Tickets & Admin Dashboard — PENDING
+### Stage 6b: Admin Dashboard (`/admin`) — PENDING
 ### Stage 7: Polish, Full Verification & Deployment Readiness — PENDING
