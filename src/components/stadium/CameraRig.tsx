@@ -10,6 +10,7 @@ interface CameraRigProps {
   cameraPosition: [number, number, number];
   cameraTarget: [number, number, number];
   transitionKey?: number | string;
+  isSeatView?: boolean;
   minDistance?: number;
   maxDistance?: number;
 }
@@ -22,6 +23,7 @@ export function CameraRig({
   cameraPosition,
   cameraTarget,
   transitionKey = 0,
+  isSeatView = false,
   minDistance = 8,
   maxDistance = 145,
 }: CameraRigProps) {
@@ -54,13 +56,14 @@ export function CameraRig({
     const controls = controlsRef.current;
     if (!controls || !isAnimating.current) return;
 
-    const step = 1 - Math.exp(-5.5 * Math.min(delta, 0.05));
+    const speed = isSeatView ? 4.8 : 5.5;
+    const step = 1 - Math.exp(-speed * Math.min(delta, 0.05));
     camera.position.lerp(desiredPos.current, step);
     controls.target.lerp(desiredTarget.current, step);
     controls.update();
 
-    const posDone = camera.position.distanceTo(desiredPos.current) < 0.08;
-    const tgtDone = controls.target.distanceTo(desiredTarget.current) < 0.08;
+    const posDone = camera.position.distanceTo(desiredPos.current) < 0.05;
+    const tgtDone = controls.target.distanceTo(desiredTarget.current) < 0.05;
     if (posDone && tgtDone) {
       camera.position.copy(desiredPos.current);
       controls.target.copy(desiredTarget.current);
@@ -74,14 +77,14 @@ export function CameraRig({
       ref={controlsRef}
       makeDefault
       enableDamping
-      dampingFactor={0.07}
-      enablePan
-      enableZoom
-      minDistance={minDistance}
-      maxDistance={maxDistance}
-      maxPolarAngle={Math.PI / 2 - 0.03}
+      dampingFactor={0.08}
+      enablePan={!isSeatView}
+      enableZoom={!isSeatView}
+      rotateSpeed={isSeatView ? 0.45 : 0.9}
+      minDistance={isSeatView ? 0.05 : minDistance}
+      maxDistance={isSeatView ? 0.8 : maxDistance}
+      maxPolarAngle={isSeatView ? Math.PI * 0.82 : Math.PI / 2 - 0.03}
       onStart={() => {
-        // Hand control straight back to user if they drag/zoom mid-flight
         isAnimating.current = false;
       }}
     />

@@ -1,4 +1,5 @@
-import { StagePlaceholder } from "@/components/ui/StagePlaceholder";
+import { UPCOMING_MATCHES } from "@/data/matches";
+import { SeatSelectionWorkspace } from "@/components/booking/SeatSelectionWorkspace";
 
 export default async function MatchSeatsPage({
   params,
@@ -6,12 +7,9 @@ export default async function MatchSeatsPage({
   params: Promise<{ matchId: string }>;
 }) {
   const { matchId } = await params;
+  const resolvedId = UPCOMING_MATCHES.some((m) => m.id === matchId)
+    ? matchId
+    : UPCOMING_MATCHES[0].id;
 
-  return (
-    <StagePlaceholder
-      title={`3D Seat Selection (${matchId})`}
-      stageLabel="Scheduled for Stage 4"
-      description="Match-specific 3D seat availability, stand filters, and live price calculation will be built here."
-    />
-  );
+  return <SeatSelectionWorkspace initialMatchId={resolvedId} />;
 }

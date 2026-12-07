@@ -12,6 +12,7 @@ export interface StadiumSceneProps {
   cameraPosition: [number, number, number];
   cameraTarget: [number, number, number];
   transitionKey?: number | string;
+  isSeatView?: boolean;
   selectedSeatIds?: Set<string>;
   bookedSeatIds?: Set<string>;
   hoveredSeatId?: string | null;
@@ -26,6 +27,7 @@ export function StadiumScene({
   cameraPosition,
   cameraTarget,
   transitionKey,
+  isSeatView = false,
   selectedSeatIds,
   bookedSeatIds,
   hoveredSeatId,
@@ -68,6 +70,7 @@ export function StadiumScene({
         cameraPosition={cameraPosition}
         cameraTarget={cameraTarget}
         transitionKey={transitionKey}
+        isSeatView={isSeatView}
         minDistance={minDistance}
       />
     </>

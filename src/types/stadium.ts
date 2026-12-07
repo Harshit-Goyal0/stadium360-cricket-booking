@@ -7,6 +7,8 @@ export type SeatTier = "lower" | "mid" | "upper" | "vip";
 
 export type SeatColorGroup = "red" | "blue";
 
+export type SeatAvailabilityStatus = "available" | "selected" | "booked";
+
 export interface TeamInfo {
   code: string;
   name: string;
